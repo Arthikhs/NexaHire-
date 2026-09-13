@@ -130,44 +130,68 @@ NexaHire/
 │   ├── src/
 │   │   ├── app/                     # Next.js App Router pages
 │   │   │   ├── (auth)/              # Login, Register, Forgot, Reset
-│   │   │   ├── jobs/                # Job listings & details
-│   │   │   ├── account/             # User profile
-│   │   │   ├── tracker/             # Kanban board
+│   │   │   ├── about/               # About page
+│   │   │   ├── account/             # User profile + applied jobs
+│   │   │   ├── company/[id]/        # Company detail page
+│   │   │   ├── cover-letter/        # AI cover letter generator
+│   │   │   ├── dashboard/           # User dashboard
+│   │   │   ├── experiences/         # Experience posts
 │   │   │   ├── insights/            # Salary & company reviews
+│   │   │   ├── interview-feedback/  # AI interview feedback
+│   │   │   ├── jobs/                # Job listings & details
+│   │   │   ├── payment/success/     # Payment success page
 │   │   │   ├── questions/           # Interview Q&A
 │   │   │   ├── resume-score/        # Resume scoring
-│   │   │   └── dashboard/           # User dashboard
+│   │   │   ├── salary-predictor/    # AI salary predictor
+│   │   │   ├── saved/               # Saved jobs
+│   │   │   ├── skill-gap/           # Skill gap analyzer
+│   │   │   ├── subscribe/           # Subscription page
+│   │   │   └── tracker/             # Kanban board
 │   │   ├── components/              # Reusable UI components
 │   │   ├── context/                 # Global state (AppContext)
 │   │   ├── lib/                     # Utility functions
 │   │   └── type.ts                  # TypeScript types
 │   ├── public/                      # Static assets
+│   ├── Dockerfile
 │   └── package.json
 │
-└── services/
-    ├── auth/                        # Auth service (port 5000)
-    │   └── src/
-    │       ├── controllers/         # auth.ts
-    │       ├── middleware/          # multer, rateLimiter
-    │       ├── routes/              # auth routes
-    │       └── utils/               # db, buffer, TryCatch
-    │
-    ├── utils/                       # Upload / AI / Mail service (port 5001)
-    │   └── src/
-    │       ├── routes.ts            # All AI + upload endpoints
-    │       ├── consumer.ts          # Kafka mail consumer
-    │       └── index.ts             # Cloudinary + server setup
-    │
-    ├── user/                        # User profile + skill endorsements (port 5002)
-    ├── job/                         # Jobs + alerts + notifications (port 5003)
-    ├── payment/                     # Razorpay payments (port 5004)
-    ├── tracker/                     # Kanban + reminders (port 5005)
-    ├── insights/                    # Salary data + company reviews (port 5006)
-    ├── feed/                        # Personalized job feed (port 5007)
-    ├── questions/                   # Interview Q&A (port 5008)
-    ├── referral/                    # Referral system (port 5009)
-    ├── opensource/                  # Open Source Hub (port 5010)
-    └── messaging/                   # Real-time messaging (port 5011)
+├── services/
+│   ├── auth/                        # Auth service (port 5000)
+│   │   └── src/
+│   │       ├── controllers/         # auth.ts
+│   │       ├── middleware/          # multer.ts, rateLimiter.ts
+│   │       ├── routes/              # auth.ts
+│   │       ├── utils/               # db, buffer, TryCatch, errorHandler
+│   │       ├── producer.ts          # Kafka producer (send-mail)
+│   │       └── templete.ts          # Email templates
+│   │
+│   ├── utils/                       # Upload / AI / Mail service (port 5001)
+│   │   └── src/
+│   │       ├── routes.ts            # All AI + upload endpoints
+│   │       ├── consumer.ts          # Kafka mail consumer
+│   │       └── index.ts             # Cloudinary + server setup
+│   │
+│   ├── user/                        # User profile + skill endorsements (port 5002)
+│   │
+│   ├── job/                         # Jobs + alerts + notifications (port 5003)
+│   │   └── src/
+│   │       ├── controllers/         # job.ts, alerts.ts, notification.ts, experience.ts, review.ts
+│   │       ├── producer.ts          # Kafka producer (job alerts)
+│   │       └── tempelete.ts         # Email templates
+│   │
+│   ├── payment/                     # Razorpay payments (port 5004)
+│   ├── tracker/                     # Kanban + notes + reminders + stats (port 5005)
+│   │   └── src/
+│   │       └── controllers/         # kanban.ts, notes.ts, reminders.ts, stats.ts
+│   │
+│   ├── insights/                    # Salary data + company reviews (port 5006)
+│   ├── feed/                        # Personalized job feed (port 5007)
+│   ├── questions/                   # Interview Q&A (port 5008)
+│   ├── referral/                    # Referral system (port 5009)
+│   ├── opensource/                  # Open Source Hub (port 5010)
+│   └── messaging/                   # Real-time WebSocket messaging (port 5011)
+│
+└── docker-compose.yml               # Full stack Docker orchestration
 ```
 
 ---
@@ -179,8 +203,9 @@ Install these before starting:
 | Tool | Version | Link |
 |------|---------|------|
 | Node.js | v18+ | [Download](https://nodejs.org/) |
-| Java JDK | 11+ (for Kafka) | [Download](https://adoptium.net/) |
-| Apache Kafka | 3.x | [Download](https://kafka.apache.org/downloads) |
+| Docker Desktop | Latest | [Download](https://www.docker.com/products/docker-desktop/) |
+| Java JDK | 11+ (for Kafka, manual only) | [Download](https://adoptium.net/) |
+| Apache Kafka | 3.x (manual only) | [Download](https://kafka.apache.org/downloads) |
 | PostgreSQL | NeonDB (free) | [Sign up](https://neon.tech) |
 | Redis | Upstash (free) | [Sign up](https://upstash.com) |
 | Cloudinary | Free tier | [Sign up](https://cloudinary.com) |
@@ -328,6 +353,22 @@ cd C:\kafka
 
 > **Order:** Kafka → Backend Services → Frontend
 
+### Option A — Docker (Recommended)
+
+Make sure Docker Desktop is running, then:
+
+```cmd
+docker-compose up --build
+```
+
+This starts all 12 backend services + frontend + Kafka + Zookeeper + Redis automatically.
+
+Open: **http://localhost:3000** 🎉
+
+---
+
+### Option B — Manual (Local Dev)
+
 ### Backend Services
 
 ```cmd
@@ -455,7 +496,7 @@ File Upload Flow:
 
 | Issue | Fix |
 |-------|-----|
-| `Kafka connection refused` | Make sure Zookeeper + Kafka broker are both running |
+| `Kafka connection refused` | Docker: Kafka container not ready yet — wait and retry. Manual: Make sure Zookeeper + Kafka broker are both running |
 | `DB connection error` | Check `DB_URL` in `.env` — use NeonDB connection string |
 | `Redis connection error` | Check `Redis_url` in `.env` — use Upstash URL |
 | `Gemini API error` | Verify `API_KEY_GEMINI` in `services/utils/.env` |
