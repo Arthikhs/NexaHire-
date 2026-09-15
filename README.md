@@ -4,10 +4,11 @@
 
 ![NexaHire Banner](https://res.cloudinary.com/demo/image/upload/v1/samples/landscapes/nature-mountains.jpg)
 
-A production-grade **Job Portal** built with **Microservices Architecture** where all services communicate through **Apache Kafka**. NexaHire offers **20+ features** including AI mock interviews, resume analysis, real-time messaging, skill endorsements, job alerts, open source hub and much more.
+A production-grade **Job Portal** built with **Microservices Architecture** where all services communicate through **Apache Kafka**. NexaHire offers **25+ features** including AI mock interviews, resume analysis, real-time messaging, skill endorsements, job alerts, open source hub and much more.
 
 [![Node.js](https://img.shields.io/badge/Node.js-v18+-green?style=flat-square&logo=node.js)](https://nodejs.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue?style=flat-square&logo=react)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-purple?style=flat-square&logo=vite)](https://vitejs.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-3.x-red?style=flat-square&logo=apache-kafka)](https://kafka.apache.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-NeonDB-blue?style=flat-square&logo=postgresql)](https://neon.tech/)
@@ -75,18 +76,21 @@ A production-grade **Job Portal** built with **Microservices Architecture** wher
 
 | Layer | Technology | Purpose |
 |-------|------------|---------|
-| Frontend | Next.js 16, TypeScript | UI Framework |
-| Styling | Tailwind CSS, ShadCN UI | Component Library |
-| Backend | Node.js, Express.js, TypeScript | REST APIs |
+| Frontend | React.js 19, TypeScript 5 | UI Framework |
+| Build Tool | Vite 6 | Frontend Build & Dev Server |
+| Routing | React Router DOM 7 | Client-side Routing |
+| Styling | Tailwind CSS 4, Radix UI | Component Library |
+| Backend | Node.js v18+, Express.js 5, TypeScript 5 | REST APIs |
 | Database | PostgreSQL (NeonDB serverless) | Primary Database |
-| Message Broker | Apache Kafka (KafkaJS) | Event-driven Communication |
+| Message Broker | Apache Kafka 3.x (KafkaJS 2.x) | Event-driven Communication |
 | Cache | Redis (Upstash) | Caching & Session |
 | Real-time | WebSocket (ws) | Live Messaging |
-| File Upload | Cloudinary | Image & File Storage |
-| AI | Google Gemini 2.5 Flash | AI Features |
+| File Upload | Cloudinary 2.x | Image & File Storage |
+| AI | Google Gemini (@google/genai) | AI Features |
 | Payments | Razorpay | Payment Gateway |
-| Email | Nodemailer + Gmail SMTP | Email Notifications |
+| Email | Nodemailer 7.x + Gmail SMTP | Email Notifications |
 | Code Execution | Judge0 API | Live Code Runner |
+| Containerization | Docker + Docker Compose | Deployment |
 
 ---
 
@@ -523,7 +527,7 @@ File Upload Flow:
 - ✅ Cloudinary file upload service
 - ✅ JWT-based authentication across services
 - ✅ TypeScript end-to-end (frontend + backend)
-- ✅ Next.js 16 App Router with server/client components
+- ✅ React.js 19 with Vite 6 and React Router DOM 7
 - ✅ Kanban board implementation
 - ✅ Real-time job alert notifications
 - ✅ Live code execution with Judge0
@@ -534,18 +538,23 @@ File Upload Flow:
 
 | Technology | Version | Purpose |
 |------------|---------|---------|
-| Next.js | 16 | Frontend framework |
+| React.js | 19 | Frontend framework |
+| Vite | 6 | Build tool & dev server |
+| React Router DOM | 7 | Client-side routing |
+| Tailwind CSS | 4 | Styling |
+| Radix UI | Latest | UI components |
 | Express.js | 5.x | Backend REST APIs |
 | Apache Kafka | 3.x | Event-driven communication |
+| KafkaJS | 2.x | Kafka client for Node.js |
 | PostgreSQL (NeonDB) | Latest | Serverless database |
 | Redis (Upstash) | Latest | Caching & sessions |
-| Google Gemini | 2.5 Flash | AI features |
-| WebSocket (ws) | Latest | Real-time messaging |
+| Google Gemini | @google/genai | AI features |
+| WebSocket (ws) | 8.x | Real-time messaging |
 | Cloudinary | 2.x | File & image storage |
 | Razorpay | Latest | Payment gateway |
 | Judge0 | Latest | Live code execution |
-| KafkaJS | 2.x | Kafka client for Node.js |
 | Nodemailer | 7.x | Email service |
+| Docker | Latest | Containerization |
 
 ---
 
@@ -617,8 +626,8 @@ Common questions asked about this project in interviews:
 | 7 | What is the role of utils service? | Centralized service for Cloudinary uploads, AI (Gemini), and email sending |
 | 8 | Why use Redis in this project? | Caching job listings and auth sessions — reduces DB load and improves response time |
 | 9 | Can the backend be rewritten in Java/Spring Boot? | Technically yes, but not recommended — massive effort to rewrite 12 services |
-| 10 | Why Next.js over plain React.js? | SEO (job listings need to be indexed), App Router, Server Components, built-in routing |
-| 11 | What is the frontend framework? | Next.js 16 with TypeScript, Tailwind CSS and ShadCN UI |
+| 10 | Why React.js + Vite over Next.js? | This is a SPA — Vite gives faster dev builds, React Router handles routing, no SSR needed |
+| 11 | What is the frontend framework? | React.js 19 with TypeScript 5, Tailwind CSS 4, Radix UI and Vite 6 |
 | 12 | Can frontend be converted from TypeScript to JavaScript? | Yes, but not recommended — TypeScript catches bugs at compile time, already fully set up |
 | 13 | How many microservices does NexaHire have? | 12 backend services + 1 frontend = 13 total |
 | 14 | What port does each service run on? | Frontend: 3000, Auth: 5000, Utils: 5001, User: 5002 ... Messaging: 5011 |
