@@ -102,7 +102,7 @@ A production-grade **Job Portal** built with **Microservices Architecture** wher
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │   ┌──────────┐     HTTP/REST      ┌─────────────────────┐  │
-│   │ Next.js  │ ──────────────────▶│   Backend Services  │  │
+│   │ React.js │ ──────────────────▶│   Backend Services  │  │
 │   │ Frontend │                    │  (12 Microservices) │  │
 │   └──────────┘                    └─────────┬───────────┘  │
 │                                             │               │
@@ -130,7 +130,7 @@ A production-grade **Job Portal** built with **Microservices Architecture** wher
 
 ```
 NexaHire/
-├── frontend/                        # Next.js 16 frontend (port 3000)
+├── frontend/                        # React.js 19 frontend (port 3000)
 │   ├── src/
 │   │   ├── app/                     # Next.js App Router pages
 │   │   │   ├── (auth)/              # Login, Register, Forgot, Reset
@@ -427,7 +427,7 @@ Open: **http://localhost:3000** 🎉
 
 | Service | Port | Description |
 |---------|------|-------------|
-| Frontend (Next.js) | 3000 | UI |
+| Frontend (React.js) | 3000 | UI |
 | Auth Service | 5000 | Login, Register, JWT |
 | Utils Service | 5001 | Upload, AI, Email |
 | User Service | 5002 | Profile, Endorsements |
@@ -647,7 +647,7 @@ Common questions asked about this project in interviews:
 
 <div align="center">
   <strong>⭐ Star this repo if you found it helpful!</strong><br/><br/>
-  Built with ❤️ using Next.js, Node.js & Apache Kafka<br/><br/>
+  Built with ❤️ using React.js, Node.js & Apache Kafka<br/><br/>
   <a href="https://github.com">GitHub</a> •
   <a href="http://localhost:3000">Live Demo</a> •
   <a href="#-table-of-contents">Back to Top ↑</a>
