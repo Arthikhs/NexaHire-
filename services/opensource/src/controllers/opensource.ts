@@ -7,19 +7,17 @@ import { TryCatch } from "../utils/TryCatch.js";
 export const getProjects = TryCatch(async (req, res) => {
   const { search, difficulty } = req.query as Record<string, string>;
 
-  let query = `SELECT * FROM opensource_projects WHERE 1=1`;
-  const values: any[] = [];
-  let i = 1;
-
-  if (search) {
-    query += ` AND (title ILIKE $${i} OR description ILIKE $${i} OR $${i+1} ILIKE ANY(tech_stack))`;
-    values.push(`%${search}%`, `%${search}%`);
-    i += 2;
+  let projects;
+  if (search && difficulty) {
+    projects = await sql`SELECT * FROM opensource_projects WHERE (title ILIKE ${'%' + search + '%'} OR description ILIKE ${'%' + search + '%'} OR ${'%' + search + '%'} ILIKE ANY(tech_stack)) AND difficulty = ${difficulty} ORDER BY created_at DESC LIMIT 50`;
+  } else if (search) {
+    projects = await sql`SELECT * FROM opensource_projects WHERE (title ILIKE ${'%' + search + '%'} OR description ILIKE ${'%' + search + '%'} OR ${'%' + search + '%'} ILIKE ANY(tech_stack)) ORDER BY created_at DESC LIMIT 50`;
+  } else if (difficulty) {
+    projects = await sql`SELECT * FROM opensource_projects WHERE difficulty = ${difficulty} ORDER BY created_at DESC LIMIT 50`;
+  } else {
+    projects = await sql`SELECT * FROM opensource_projects ORDER BY created_at DESC LIMIT 50`;
   }
-  if (difficulty) { query += ` AND difficulty = $${i++}`; values.push(difficulty); }
-  query += " ORDER BY created_at DESC LIMIT 50";
 
-  const projects = await sql.query(query, values) as any[];
   res.json(projects);
 });
 

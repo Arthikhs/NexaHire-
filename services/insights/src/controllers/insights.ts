@@ -22,19 +22,24 @@ export const submitSalary = TryCatch(async (req: AuthenticatedRequest, res) => {
 export const searchSalary = TryCatch(async (req: Request, res) => {
   const { company, role, location, min_exp, max_exp } = req.query as Record<string, string>;
 
-  let query = `SELECT company_name, role, location, job_type, experience_years, salary, created_at
-    FROM salary_submissions WHERE 1=1`;
-  const values: any[] = [];
-  let i = 1;
+  const filters = {
+    company: company ? `%${company}%` : null,
+    role: role ? `%${role}%` : null,
+    location: location ? `%${location}%` : null,
+    min_exp: min_exp ? parseInt(min_exp) : null,
+    max_exp: max_exp ? parseInt(max_exp) : null,
+  };
 
-  if (company) { query += ` AND company_name ILIKE $${i++}`; values.push(`%${company}%`); }
-  if (role) { query += ` AND role ILIKE $${i++}`; values.push(`%${role}%`); }
-  if (location) { query += ` AND location ILIKE $${i++}`; values.push(`%${location}%`); }
-  if (min_exp) { query += ` AND experience_years >= $${i++}`; values.push(parseInt(min_exp)); }
-  if (max_exp) { query += ` AND experience_years <= $${i++}`; values.push(parseInt(max_exp)); }
-
-  query += " ORDER BY created_at DESC LIMIT 50";
-  const rows = (await sql.query(query, values)) as any[];
+  const rows = await sql`
+    SELECT company_name, role, location, job_type, experience_years, salary, created_at
+    FROM salary_submissions
+    WHERE (${filters.company}::text IS NULL OR company_name ILIKE ${filters.company})
+      AND (${filters.role}::text IS NULL OR role ILIKE ${filters.role})
+      AND (${filters.location}::text IS NULL OR location ILIKE ${filters.location})
+      AND (${filters.min_exp}::int IS NULL OR experience_years >= ${filters.min_exp})
+      AND (${filters.max_exp}::int IS NULL OR experience_years <= ${filters.max_exp})
+    ORDER BY created_at DESC LIMIT 50
+  `;
   res.json(rows);
 });
 
@@ -43,17 +48,17 @@ export const getSalaryTrends = TryCatch(async (req: Request, res) => {
   const { company, role } = req.query as Record<string, string>;
   if (!company && !role) throw new ErrorHandler(400, "company or role is required");
 
-  let query = `SELECT experience_years, ROUND(AVG(salary)::numeric,0) AS avg_salary,
-    MIN(salary) AS min_salary, MAX(salary) AS max_salary, COUNT(*)::int AS count
-    FROM salary_submissions WHERE 1=1`;
-  const values: any[] = [];
-  let i = 1;
+  const companyFilter = company ? `%${company}%` : null;
+  const roleFilter = role ? `%${role}%` : null;
 
-  if (company) { query += ` AND company_name ILIKE $${i++}`; values.push(`%${company}%`); }
-  if (role) { query += ` AND role ILIKE $${i++}`; values.push(`%${role}%`); }
-  query += " GROUP BY experience_years ORDER BY experience_years";
-
-  const trends = (await sql.query(query, values)) as any[];
+  const trends = await sql`
+    SELECT experience_years, ROUND(AVG(salary)::numeric,0) AS avg_salary,
+      MIN(salary) AS min_salary, MAX(salary) AS max_salary, COUNT(*)::int AS count
+    FROM salary_submissions
+    WHERE (${companyFilter}::text IS NULL OR company_name ILIKE ${companyFilter})
+      AND (${roleFilter}::text IS NULL OR role ILIKE ${roleFilter})
+    GROUP BY experience_years ORDER BY experience_years
+  `;
   res.json(trends);
 });
 

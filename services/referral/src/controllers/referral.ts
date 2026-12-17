@@ -20,13 +20,18 @@ export const createReferralOffer = TryCatch(async (req: AuthenticatedRequest, re
 // GET /api/referral/offers?company=Google&role=SDE
 export const getReferralOffers = TryCatch(async (req, res) => {
   const { company, role } = req.query as Record<string, string>;
-  let query = `SELECT * FROM referral_offers WHERE is_active = true`;
-  const values: any[] = [];
-  let i = 1;
-  if (company) { query += ` AND company_name ILIKE $${i++}`; values.push(`%${company}%`); }
-  if (role) { query += ` AND role ILIKE $${i++}`; values.push(`%${role}%`); }
-  query += " ORDER BY created_at DESC LIMIT 50";
-  const offers = (await sql.query(query, values)) as any[];
+
+  let offers;
+  if (company && role) {
+    offers = await sql`SELECT * FROM referral_offers WHERE is_active = true AND company_name ILIKE ${'%' + company + '%'} AND role ILIKE ${'%' + role + '%'} ORDER BY created_at DESC LIMIT 50`;
+  } else if (company) {
+    offers = await sql`SELECT * FROM referral_offers WHERE is_active = true AND company_name ILIKE ${'%' + company + '%'} ORDER BY created_at DESC LIMIT 50`;
+  } else if (role) {
+    offers = await sql`SELECT * FROM referral_offers WHERE is_active = true AND role ILIKE ${'%' + role + '%'} ORDER BY created_at DESC LIMIT 50`;
+  } else {
+    offers = await sql`SELECT * FROM referral_offers WHERE is_active = true ORDER BY created_at DESC LIMIT 50`;
+  }
+
   res.json(offers);
 });
 

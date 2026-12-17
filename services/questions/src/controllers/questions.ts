@@ -9,19 +9,21 @@ export const getQuestions = TryCatch(async (req: Request, res) => {
   const { category, difficulty, search, company, page = "1", limit = "20" } = req.query as Record<string, string>;
 
   const offset = (parseInt(page) - 1) * parseInt(limit);
-  let query = `SELECT * FROM interview_questions WHERE 1=1`;
-  const values: any[] = [];
-  let i = 1;
+  const categoryFilter = category ?? null;
+  const difficultyFilter = difficulty ?? null;
+  const companyFilter = company ?? null;
+  const searchFilter = search ? `%${search}%` : null;
+  const limitVal = parseInt(limit);
 
-  if (category) { query += ` AND category = $${i++}`; values.push(category); }
-  if (difficulty) { query += ` AND difficulty = $${i++}`; values.push(difficulty); }
-  if (company) { query += ` AND $${i++} = ANY(companies)`; values.push(company); }
-  if (search) { query += ` AND (title ILIKE $${i} OR content ILIKE $${i})`; values.push(`%${search}%`); i++; }
-
-  query += ` ORDER BY created_at DESC LIMIT $${i++} OFFSET $${i++}`;
-  values.push(parseInt(limit), offset);
-
-  const questions = (await sql.query(query, values)) as any[];
+  const questions = await sql`
+    SELECT * FROM interview_questions
+    WHERE (${categoryFilter}::text IS NULL OR category = ${categoryFilter})
+      AND (${difficultyFilter}::text IS NULL OR difficulty = ${difficultyFilter})
+      AND (${companyFilter}::text IS NULL OR ${companyFilter} = ANY(companies))
+      AND (${searchFilter}::text IS NULL OR title ILIKE ${searchFilter} OR content ILIKE ${searchFilter})
+    ORDER BY created_at DESC
+    LIMIT ${limitVal} OFFSET ${offset}
+  `;
   res.json(questions);
 });
 

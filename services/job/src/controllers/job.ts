@@ -327,21 +327,27 @@ export const getAllActiveJobs = TryCatch(async (req, res) => {
     max_salary?: string;
   };
 
-  let querySting = `SELECT j.job_id, j.title, j.description, j.salary, j.location, j.job_type, j.role, j.work_location, j.created_at, j.is_active, c.name AS company_name, c.logo AS company_logo, c.company_id AS company_id FROM jobs j JOIN companies c ON j.company_id = c.company_id WHERE j.is_active = true`;
+  const titleFilter = title ? `%${title}%` : null;
+  const locationFilter = location ? `%${location}%` : null;
+  const jobTypeFilter = job_type ?? null;
+  const workLocationFilter = work_location ?? null;
+  const minSalaryFilter = min_salary ? Number(min_salary) : null;
+  const maxSalaryFilter = max_salary ? Number(max_salary) : null;
 
-  const values = [];
-  let paramIndex = 1;
-
-  if (title) { querySting += ` AND j.title ILIKE $${paramIndex}`; values.push(`%${title}%`); paramIndex++; }
-  if (location) { querySting += ` AND j.location ILIKE $${paramIndex}`; values.push(`%${location}%`); paramIndex++; }
-  if (job_type) { querySting += ` AND j.job_type = $${paramIndex}`; values.push(job_type); paramIndex++; }
-  if (work_location) { querySting += ` AND j.work_location = $${paramIndex}`; values.push(work_location); paramIndex++; }
-  if (min_salary) { querySting += ` AND j.salary >= $${paramIndex}`; values.push(Number(min_salary)); paramIndex++; }
-  if (max_salary) { querySting += ` AND j.salary <= $${paramIndex}`; values.push(Number(max_salary)); paramIndex++; }
-
-  querySting += " ORDER BY j.created_at DESC";
-
-  const jobs = (await sql.query(querySting, values)) as any[];
+  const jobs = await sql`
+    SELECT j.job_id, j.title, j.description, j.salary, j.location, j.job_type, j.role,
+      j.work_location, j.created_at, j.is_active,
+      c.name AS company_name, c.logo AS company_logo, c.company_id
+    FROM jobs j JOIN companies c ON j.company_id = c.company_id
+    WHERE j.is_active = true
+      AND (${titleFilter}::text IS NULL OR j.title ILIKE ${titleFilter})
+      AND (${locationFilter}::text IS NULL OR j.location ILIKE ${locationFilter})
+      AND (${jobTypeFilter}::text IS NULL OR j.job_type = ${jobTypeFilter})
+      AND (${workLocationFilter}::text IS NULL OR j.work_location = ${workLocationFilter})
+      AND (${minSalaryFilter}::numeric IS NULL OR j.salary >= ${minSalaryFilter})
+      AND (${maxSalaryFilter}::numeric IS NULL OR j.salary <= ${maxSalaryFilter})
+    ORDER BY j.created_at DESC
+  `;
   res.json(jobs);
 });
 
