@@ -158,7 +158,7 @@ export const addSkillToUser = TryCatch(
       await sql`BEGIN`;
 
       const users =
-        await sql`SELECT user_id FROM users WHERE user_id = ${userId}`;
+        await sql`SELECT user_id FROM users WHERE user_id = ${userId!}`;
 
       if (users.length === 0) {
         throw new ErrorHandler(404, "User not found.");
@@ -170,7 +170,7 @@ export const addSkillToUser = TryCatch(
       const skillId = skill.skill_id;
 
       const insertionResult =
-        await sql`INSERT INTO user_skills (user_id, skill_id) VALUES (${userId}, ${skillId}) ON CONFLICT (user_id, skill_id) DO NOTHING RETURNING user_id`;
+        await sql`INSERT INTO user_skills (user_id, skill_id) VALUES (${userId!}, ${skillId}) ON CONFLICT (user_id, skill_id) DO NOTHING RETURNING user_id`;
 
       if (insertionResult.length > 0) {
         wasSkillAdded = true;
@@ -321,7 +321,7 @@ export const applyForJob = TryCatch(async (req: AuthenticatedRequest, res) => {
 export const getAllaplications = TryCatch(
   async (req: AuthenticatedRequest, res) => {
     const applications = await sql`
-    SELECT a.*, j.title AS job_title, j.salary AS job_salary, j.location AS job_location FROM applications a JOIN jobs j ON a.job_id = j.job_id WHERE a.applicant_id = ${req.user?.user_id}
+    SELECT a.*, j.title AS job_title, j.salary AS job_salary, j.location AS job_location FROM applications a JOIN jobs j ON a.job_id = j.job_id WHERE a.applicant_id = ${req.user!.user_id}
   `;
 
     res.json(applications);

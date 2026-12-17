@@ -7,8 +7,8 @@ import paymentRoutes from "./routes/payment.js";
 dotenv.config();
 
 export const instance = new Razorpay({
-  key_id: process.env.Razorpay_Key,
-  key_secret: process.env.Razorpay_Secret,
+  key_id: process.env.Razorpay_Key as string,
+  key_secret: process.env.Razorpay_Secret as string,
 });
 
 const app = express();
