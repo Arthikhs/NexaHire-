@@ -1,4 +1,3 @@
-"use client";
 import { auth_service, useAppData } from "@/context/AppContext";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";

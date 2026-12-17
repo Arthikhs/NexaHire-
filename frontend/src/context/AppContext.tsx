@@ -1,5 +1,3 @@
-"use client";
-
 import { AppContextType, Application, AppProviderProps, Job, User } from "@/type";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";

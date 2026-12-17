@@ -1,4 +1,3 @@
-"use client";
 import { user_service } from "@/context/AppContext";
 import { User } from "@/type";
 import axios from "axios";

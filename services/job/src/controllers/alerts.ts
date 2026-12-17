@@ -50,19 +50,23 @@ export const getMatchedJobs = TryCatch(async (req: AuthenticatedRequest, res) =>
   const [alert] = await sql`SELECT * FROM job_alerts WHERE user_id = ${req.user!.user_id} AND is_active = true`;
   if (!alert) { res.json([]); return; }
 
-  let query = `SELECT j.job_id, j.title, j.description, j.salary, j.location, j.job_type,
-    j.work_location, j.created_at, c.name AS company_name, c.logo AS company_logo
-    FROM jobs j JOIN companies c ON j.company_id = c.company_id WHERE j.is_active = true`;
-  const values: any[] = [];
-  let i = 1;
+  const keywordsFilter = alert.keywords ? `%${alert.keywords}%` : null;
+  const locationFilter = alert.location ? `%${alert.location}%` : null;
+  const jobTypeFilter = alert.job_type ?? null;
+  const workLocationFilter = alert.work_location ?? null;
+  const minSalaryFilter = alert.min_salary ?? null;
 
-  if (alert.keywords) { query += ` AND (j.title ILIKE $${i} OR j.description ILIKE $${i})`; values.push(`%${alert.keywords}%`); i++; }
-  if (alert.location) { query += ` AND j.location ILIKE $${i++}`; values.push(`%${alert.location}%`); }
-  if (alert.job_type) { query += ` AND j.job_type = $${i++}`; values.push(alert.job_type); }
-  if (alert.work_location) { query += ` AND j.work_location = $${i++}`; values.push(alert.work_location); }
-  if (alert.min_salary) { query += ` AND j.salary >= $${i++}`; values.push(alert.min_salary); }
-
-  query += " ORDER BY j.created_at DESC LIMIT 20";
-  const jobs = await sql.query(query, values) as any[];
+  const jobs = await sql`
+    SELECT j.job_id, j.title, j.description, j.salary, j.location, j.job_type,
+      j.work_location, j.created_at, c.name AS company_name, c.logo AS company_logo
+    FROM jobs j JOIN companies c ON j.company_id = c.company_id
+    WHERE j.is_active = true
+      AND (${keywordsFilter}::text IS NULL OR j.title ILIKE ${keywordsFilter} OR j.description ILIKE ${keywordsFilter})
+      AND (${locationFilter}::text IS NULL OR j.location ILIKE ${locationFilter})
+      AND (${jobTypeFilter}::text IS NULL OR j.job_type = ${jobTypeFilter})
+      AND (${workLocationFilter}::text IS NULL OR j.work_location = ${workLocationFilter})
+      AND (${minSalaryFilter}::numeric IS NULL OR j.salary >= ${minSalaryFilter})
+    ORDER BY j.created_at DESC LIMIT 20
+  `;
   res.json(jobs);
 });

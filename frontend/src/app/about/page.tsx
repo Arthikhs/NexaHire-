@@ -48,7 +48,7 @@ auto"
               Join thousands of successful job seekers on NexaHire
             </p>
             <div className="pt-4">
-              <Link href="/jobs">
+              <Link to="/jobs">
                 <Button size="lg" className="gap-2 h-12 px-8 text-base">
                   Get Started
                   <ArrowRight size={18} />

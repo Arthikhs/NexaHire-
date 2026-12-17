@@ -1,4 +1,3 @@
-"use client";
 import { useParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import React, { useEffect, useRef, useState } from "react";

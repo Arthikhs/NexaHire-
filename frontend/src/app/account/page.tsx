@@ -1,4 +1,3 @@
-"use client";
 import Loading from "@/components/loading";
 import { useAppData } from "@/context/AppContext";
 import React, { useEffect, useState } from "react";

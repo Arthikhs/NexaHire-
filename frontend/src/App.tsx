@@ -29,6 +29,7 @@ import ResumeScorePage from "@/app/resume-score/page";
 import SubscribePage from "@/app/subscribe/page";
 import ExperiencesPage from "@/app/experiences/page";
 import PostExperiencePage from "@/app/experiences/post/page";
+import PaymentSuccessPage from "@/app/payment/success/[id]/page";
 
 export default function App() {
   return (
@@ -62,6 +63,7 @@ export default function App() {
             <Route path="/subscribe" element={<SubscribePage />} />
             <Route path="/experiences" element={<ExperiencesPage />} />
             <Route path="/experiences/post" element={<PostExperiencePage />} />
+            <Route path="/payment/success/:id" element={<PaymentSuccessPage />} />
           </Routes>
         </ThemeProvider>
       </AppProvider>

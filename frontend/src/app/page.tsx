@@ -1,4 +1,3 @@
-"use client";
 import CarrerGuide from "@/components/carrer-guide";
 import Hero from "@/components/hero";
 import Loading from "@/components/loading";
@@ -22,7 +21,7 @@ import MessagingHub from "@/components/messaging-hub";
 import JobAlerts from "@/components/job-alerts";
 import { useAppData } from "@/context/AppContext";
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   Brain, Briefcase, Code2, FileText, GitBranch, Bell,
   MessageSquare, Trophy, Target, TrendingUp, BookOpen,
@@ -76,7 +75,7 @@ const CTABanner = ({ title, sub, btnLabel, btnHref, gradient }: { title: string;
     <div className="max-w-3xl mx-auto px-4 text-center text-white">
       <h2 className="text-2xl md:text-3xl font-bold mb-3">{title}</h2>
       <p className="opacity-85 mb-6 text-base">{sub}</p>
-      <Link href={btnHref}>
+      <Link to={btnHref}>
         <Button size="lg" variant="secondary" className="gap-2 h-12 px-8 font-semibold">
           {btnLabel} <ArrowRight size={18} />
         </Button>
@@ -163,7 +162,7 @@ const Footer = () => (
               { label: "App Tracker", href: "/tracker" },
               { label: "Saved Jobs", href: "/saved" },
             ].map(({ label, href }) => (
-              <li key={label}><Link href={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
+              <li key={label}><Link to={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
             ))}
           </ul>
         </div>
@@ -179,7 +178,7 @@ const Footer = () => (
               { label: "Learning Roadmaps", href: "/" },
               { label: "Coding Contest", href: "/" },
             ].map(({ label, href }) => (
-              <li key={label}><Link href={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
+              <li key={label}><Link to={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
             ))}
           </ul>
         </div>
@@ -195,14 +194,14 @@ const Footer = () => (
               { label: "Experiences", href: "/experiences" },
               { label: "Subscribe", href: "/subscribe" },
             ].map(({ label, href }) => (
-              <li key={label}><Link href={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
+              <li key={label}><Link to={href} className="text-sm opacity-60 hover:opacity-100 hover:text-blue-600 transition-colors">{label}</Link></li>
             ))}
           </ul>
         </div>
       </div>
 
       <div className="border-t pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
-        <p className="text-xs opacity-50">© 2025 NexaHire. Built with ❤️ using Next.js, Node.js & Apache Kafka.</p>
+        <p className="text-xs opacity-50">© 2025 NexaHire. Built with ❤️ using React.js, Node.js & Apache Kafka.</p>
         <div className="flex items-center gap-4">
           {["Privacy Policy", "Terms of Service", "Contact"].map((l) => (
             <span key={l} className="text-xs opacity-50 hover:opacity-100 cursor-pointer transition-opacity">{l}</span>

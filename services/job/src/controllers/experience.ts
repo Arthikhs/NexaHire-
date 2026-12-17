@@ -29,18 +29,19 @@ export const postExperience = TryCatch(async (req: AuthenticatedRequest, res) =>
 export const getExperiences = TryCatch(async (req, res) => {
   const { company, role, difficulty, search } = req.query as Record<string, string>;
 
-  let query = `SELECT * FROM interview_experiences WHERE 1=1`;
-  const values: any[] = [];
-  let i = 1;
+  const companyFilter = company ? `%${company}%` : null;
+  const roleFilter = role ? `%${role}%` : null;
+  const difficultyFilter = difficulty ?? null;
+  const searchFilter = search ? `%${search}%` : null;
 
-  if (company) { query += ` AND company_name ILIKE $${i++}`; values.push(`%${company}%`); }
-  if (role)    { query += ` AND role ILIKE $${i++}`;         values.push(`%${role}%`); }
-  if (difficulty) { query += ` AND difficulty = $${i++}`;   values.push(difficulty); }
-  if (search)  { query += ` AND company_name ILIKE $${i++}`; values.push(`%${search}%`); }
-
-  query += ` ORDER BY created_at DESC`;
-
-  const experiences = await sql.query(query, values) as any[];
+  const experiences = await sql`
+    SELECT * FROM interview_experiences
+    WHERE (${companyFilter}::text IS NULL OR company_name ILIKE ${companyFilter})
+      AND (${roleFilter}::text IS NULL OR role ILIKE ${roleFilter})
+      AND (${difficultyFilter}::text IS NULL OR difficulty = ${difficultyFilter})
+      AND (${searchFilter}::text IS NULL OR company_name ILIKE ${searchFilter})
+    ORDER BY created_at DESC
+  `;
   res.json(experiences);
 });
 
