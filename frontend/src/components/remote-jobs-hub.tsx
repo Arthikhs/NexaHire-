@@ -4,7 +4,7 @@ import axios from "axios";
 import { Globe, MapPin, Building2, ArrowRight, Clock, Wifi } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { Button } from "./ui/button";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const RemoteJobsHub = () => {
   const [jobs, setJobs] = useState<any[]>([]);

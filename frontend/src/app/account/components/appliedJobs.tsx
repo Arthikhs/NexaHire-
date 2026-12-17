@@ -4,7 +4,7 @@ import {
   Briefcase, CheckCircle2, Clock,
   DollarSign, ExternalLink, XCircle,
 } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import React from "react";
 
 interface AppliedJobsProps {

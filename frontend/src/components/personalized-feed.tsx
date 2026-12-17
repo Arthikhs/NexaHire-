@@ -5,7 +5,7 @@ import { Briefcase, MapPin, Building2, ArrowRight, Filter, Search, Clock } from 
 import React, { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 
 const JOB_TYPES = ["All", "Full-time", "Part-time", "Contract", "Internship"];
 const WORK_MODES = ["All", "Remote", "On-site", "Hybrid"];

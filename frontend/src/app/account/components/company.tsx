@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Company as CompanyType } from "@/type";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import {
   Dialog,
   DialogContent,

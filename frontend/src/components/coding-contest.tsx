@@ -1,14 +1,11 @@
-"use client";
 import { utils_service } from "@/context/AppContext";
 import axios from "axios";
 import { Code2, ArrowRight, Loader2, Play, Trophy, Timer, SkipForward } from "lucide-react";
 import React, { useState, useRef, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
-import dynamic from "next/dynamic";
+import MonacoEditor from "@monaco-editor/react";
 import toast from "react-hot-toast";
-
-const MonacoEditor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
 
 const DIFFICULTIES = ["Easy", "Medium", "Hard"];
 const TOPICS = ["Arrays", "Strings", "Math", "Recursion", "Mixed"];

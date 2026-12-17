@@ -1,19 +1,12 @@
 "use client";
 import React, { useState } from "react";
 import axios from "axios";
-import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
-import toast from "react-hot-toast";
-import { job_service, useAppData } from "@/context/AppContext";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { ArrowLeft, Loader2, MessageSquarePlus, Star } from "lucide-react";
-import Link from "next/link";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const PostExperiencePage = () => {
   const { isAuth, loading: authLoading } = useAppData();
-  const router = useRouter();
+  const navigate = useNavigate();
   const token = Cookies.get("token");
 
   const [loading, setLoading] = useState(false);
@@ -54,7 +47,7 @@ const PostExperiencePage = () => {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       toast.success("Experience posted successfully!");
-      router.push("/experiences");
+      navigate("/experiences");
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Failed to post experience");
     } finally {

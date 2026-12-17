@@ -13,8 +13,7 @@ import {
   Crown, Edit, FileText, Mail, NotepadText,
   Phone, RefreshCcw, Upload, UserIcon,
 } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import React, { ChangeEvent, useRef, useState } from "react";
 
 const Info: React.FC<AccontProps> = ({ user, isYourAccount }) => {
@@ -25,7 +24,7 @@ const Info: React.FC<AccontProps> = ({ user, isYourAccount }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [bio, setBio] = useState("");
   const { updateProfilePic, updateResume, btnLoading, updateUser } = useAppData();
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const changeHandler = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -179,7 +178,7 @@ const Info: React.FC<AccontProps> = ({ user, isYourAccount }) => {
               </div>
             </div>
             {!isSubscribed && (
-              <Button size="sm" className="gap-2 h-9" onClick={() => router.push("/subscribe")} variant={isExpired ? "destructive" : "default"}>
+              <Button size="sm" className="gap-2 h-9" onClick={() => navigate("/subscribe")} variant={isExpired ? "destructive" : "default"}>
                 {isExpired ? <><RefreshCcw size={14} /> Renew</> : <><Crown size={14} /> Subscribe</>}
               </Button>
             )}

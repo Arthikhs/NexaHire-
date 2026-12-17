@@ -1,8 +1,7 @@
 "use client";
 import { Card } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { Link, useParams } from "react-router-dom";
 import React from "react";
 
 const PaymentVerification = () => {

@@ -2,7 +2,7 @@
 import { useAppData } from "@/context/AppContext";
 import { CheckCircle2, Clock, Trophy, Briefcase, Star, TrendingUp, User, FileText } from "lucide-react";
 import React from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Button } from "./ui/button";
 
 const CareerDashboard = () => {

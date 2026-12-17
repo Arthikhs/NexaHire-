@@ -1,6 +1,6 @@
 "use client";
 import useRazorpay from "@/components/scriptLoader";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import Cookies from "js-cookie";
 import axios from "axios";
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 const SubscriptionPage = () => {
   const razorpayLoaded = useRazorpay();
 
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
 
@@ -59,7 +59,7 @@ const SubscriptionPage = () => {
 
           toast.success(data.message);
           setUser(data.updatedUser);
-          router.push(`/payment/success/${razorpay_payment_id}`);
+          navigate(`/payment/success/${razorpay_payment_id}`);
           setLoading(false);
         } catch (error: any) {
           setLoading(false);

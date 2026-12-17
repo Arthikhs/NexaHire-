@@ -1,6 +1,6 @@
 "use client";
 import { ArrowRight, Briefcase, Building2, MapPin, Search, Sparkles, TrendingUp, Users, Zap } from "lucide-react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 

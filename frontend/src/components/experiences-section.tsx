@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { job_service } from "@/context/AppContext";
 import { InterviewExperience } from "@/type";
 import { Button } from "./ui/button";

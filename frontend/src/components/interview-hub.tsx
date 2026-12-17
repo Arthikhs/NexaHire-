@@ -1,7 +1,7 @@
 "use client";
 import { utils_service } from "@/context/AppContext";
 import axios from "axios";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
@@ -12,9 +12,8 @@ import {
   Trophy, AlertTriangle, Sparkles, Timer, X,
 } from "lucide-react";
 import toast from "react-hot-toast";
-import dynamic from "next/dynamic";
 
-const MonacoEditor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
+const MonacoEditor = lazy(() => import("@monaco-editor/react"));
 
 type MockRound = "menu" | "aptitude" | "coding" | "face" | "hr" | "results";
 interface MCQ { question: string; options: string[]; correct: number; }
@@ -278,7 +277,9 @@ const CodingRound = ({ jobRole, onComplete }: { jobRole: string; onComplete: (r:
         <p className="text-xs font-mono opacity-60">{q?.examples}</p>
       </div>
       <div className="border rounded-lg overflow-hidden">
+      <Suspense fallback={<div className="h-[220px] flex items-center justify-center"><Loader2 className="animate-spin" /></div>}>
         <MonacoEditor height="220px" language="javascript" value={code} onChange={(v) => setCode(v || "")} theme="vs-dark" options={{ fontSize: 13, minimap: { enabled: false } }} />
+      </Suspense>
       </div>
       {output && <div className="p-3 rounded-lg bg-gray-900 text-green-400 font-mono text-xs"><pre>{output}</pre></div>}
       <div className="flex gap-2">
