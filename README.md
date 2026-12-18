@@ -69,6 +69,9 @@ A production-grade **Job Portal** built with **Microservices Architecture** wher
 | 23 | 📝 Cover Letter Generator | AI-generated personalized cover letters |
 | 24 | 💡 Salary Predictor | AI salary prediction by role, skills & location |
 | 25 | 🎓 Interview Feedback | AI feedback on your mock interview answers |
+| 26 | 🗂️ Resume Portfolio Builder | Build & export beautiful resumes with multiple themes |
+| 27 | 🔍 Job Match Scorer | AI scores how well your profile matches a job description |
+| 28 | 🧠 AI Learning Roadmap | Personalized step-by-step roadmap for any tech skill |
 
 ---
 
@@ -132,7 +135,7 @@ A production-grade **Job Portal** built with **Microservices Architecture** wher
 NexaHire/
 ├── frontend/                        # React.js 19 frontend (port 3000)
 │   ├── src/
-│   │   ├── app/                     # Next.js App Router pages
+│   │   ├── app/                     # React Router DOM pages
 │   │   │   ├── (auth)/              # Login, Register, Forgot, Reset
 │   │   │   ├── about/               # About page
 │   │   │   ├── account/             # User profile + applied jobs
@@ -472,6 +475,21 @@ File Upload Flow:
 
 ---
 
+## 📸 Screenshots
+
+> UI previews of key features:
+
+| Page | Description |
+|------|-------------|
+| `/` | Landing page with hero section |
+| `/jobs` | Job listings with filters |
+| `/tracker` | Kanban board for application tracking |
+| `/resume-score` | Resume ATS scorer |
+| `/dashboard` | User dashboard with stats |
+| `/questions` | Interview Q&A community |
+
+---
+
 ## 📮 API Overview
 
 ### Utils Service (`/api/utils`)
@@ -493,6 +511,34 @@ File Upload Flow:
 | POST | `/salary-predictor` | AI salary predictor |
 | POST | `/resume-score` | Resume vs JD scorer |
 | POST | `/interview-feedback` | AI interview feedback |
+
+### Auth Service (`/api/auth`)
+
+| Method | Endpoint | Description |
+|--------|----------|--------------|
+| POST | `/register` | Register new user |
+| POST | `/login` | Login & get JWT |
+| POST | `/forgot-password` | Send reset email |
+| POST | `/reset-password` | Reset password with token |
+| GET | `/me` | Get logged-in user profile |
+
+### Job Service (`/api/job`)
+
+| Method | Endpoint | Description |
+|--------|----------|--------------|
+| GET | `/all` | Get all job listings |
+| POST | `/create` | Post a new job |
+| GET | `/:id` | Get job by ID |
+| POST | `/apply/:id` | Apply for a job |
+| GET | `/alerts` | Get job alerts |
+
+### Messaging Service (`/api/messaging`)
+
+| Method | Endpoint | Description |
+|--------|----------|--------------|
+| GET | `/conversations` | Get all conversations |
+| POST | `/send` | Send a message |
+| GET | `/messages/:id` | Get messages by conversation |
 
 ---
 
@@ -635,6 +681,16 @@ Common questions asked about this project in interviews:
 
 ---
 
+## 👥 Contributors
+
+| Name | Role |
+|------|------|
+| [Arthikhs](https://github.com/Arthikhs) | Full Stack Developer & Project Owner |
+
+> Want to contribute? See the Contributing section below.
+
+---
+
 ## 🤝 Contributing
 
 1. Fork the repository
@@ -648,7 +704,7 @@ Common questions asked about this project in interviews:
 <div align="center">
   <strong>⭐ Star this repo if you found it helpful!</strong><br/><br/>
   Built with ❤️ using React.js, Node.js & Apache Kafka<br/><br/>
-  <a href="https://github.com">GitHub</a> •
+  <a href="https://github.com/Arthikhs/NexaHire-">GitHub</a> •
   <a href="http://localhost:3000">Live Demo</a> •
   <a href="#-table-of-contents">Back to Top ↑</a>
 </div>
