@@ -5,7 +5,7 @@ import ErrorHandler from "../utils/errorHandler.js";
 import { TryCatch } from "../utils/TryCatch.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { forgotPasswordTemplate } from "../templete.js";
+import { forgotPasswordTemplate, welcomeTemplate, loginSuccessTemplate } from "../templete.js";
 import { publishToTopic } from "../producer.js";
 import { redisClient } from "../index.js";
 
@@ -65,6 +65,12 @@ export const registerUser = TryCatch(async (req, res, next) => {
     }
   );
 
+  publishToTopic("send-mail", {
+    to: email,
+    subject: "Welcome to NexaHire 🚀",
+    html: welcomeTemplate(name),
+  }).catch((error) => console.error("Failed to send welcome mail", error));
+
   res.json({
     message: "user Registered",
     registeredUser,
@@ -108,6 +114,12 @@ export const loginUser = TryCatch(async (req, res, next) => {
       expiresIn: "15d",
     }
   );
+
+  publishToTopic("send-mail", {
+    to: userObject.email,
+    subject: "Login Successful - NexaHire ✅",
+    html: loginSuccessTemplate(userObject.name),
+  }).catch((error) => console.error("Failed to send login mail", error));
 
   res.json({
     message: "user Loggedin",
